@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Production Pierre Ladouceur • Écoute & Boutique Musicale</title>
+  <style>
+    :root {
+      --bg: #0b0e15;
+      --surface: #151a26;
+      --surface-hover: #1d2434;
+      --border: #283146;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #e09f3e;
+      --accent-light: #f6c36b;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 110px;
+      min-height: 100vh;
+    }
+
+    header {
+      background: #10141f;
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      cursor: pointer;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #0b0e15;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      display: block;
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      color: var(--accent);
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      display: block;
+    }
+
+    .controls {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    button, .btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.55rem 0.95rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    button:hover, .btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--accent);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0b0e15;
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-light);
+      border-color: var(--accent-light);
+    }
+
+    .btn-buy {
+      background: rgba(224, 159, 62, 0.15);
+      color: var(--accent-light);
+      border-color: rgba(224, 159, 62, 0.45);
+    }
+
+    .btn-buy:hover {
+      background: var(--accent);
+      color: #0b0e15;
+    }
+
+    main {
+      max-width: 1160px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      margin-bottom: 2rem;
+      border-radius: 18px;
+      background: #141925;
+      border: 1px solid var(--border);
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+      color: var(--accent-light);
+      margin-bottom: 0.6rem;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 auto 1.25rem;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .toolbar input {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.6rem 0.9rem;
+      border-radius: 8px;
+      min-width: 250px;
+      font-size: 0.9rem;
+    }
+
+    .album-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .album-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cover-wrap {
+      aspect-ratio: 1 / 1;
+      width: 100%;
+      background: #1d2434;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .cover-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cover-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      text-align: center;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--accent-light);
+      background: #1b2232;
+    }
+
+    .card-body {
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-meta {
+      font-size: 0.78rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 0.3rem;
+      font-weight: 700;
+    }
+
+    .card-title {
+      font-size: 1.2rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .card-artists {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .card-desc {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      margin-bottom: 1.1rem;
+      flex: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .album-header {
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      gap: 2rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.75rem;
+      margin-bottom: 1.75rem;
+      align-items: center;
+    }
+
+    @media (max-width: 768px) {
+      .album-header {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .album-header .cover-wrap {
+        max-width: 260px;
+        margin: 0 auto;
+      }
+    }
+
+    .tracklist {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .track-row {
+      display: grid;
+      grid-template-columns: 45px 1fr auto auto;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.9rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    @media (max-width: 700px) {
+      .track-row {
+        grid-template-columns: 36px 1fr;
+        gap: 0.5rem 0.75rem;
+      }
+      .track-actions {
+        grid-column: 1 / -1;
+        flex-wrap: wrap;
+      }
+    }
+
+    .track-row:last-child {
+      border-bottom: none;
+    }
+
+    .track-row.active {
+      background: rgba(224, 159, 62, 0.14);
+    }
+
+    .track-num {
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .track-title {
+      font-weight: 600;
+    }
+
+    .track-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .track-actions {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: #222a3c;
+      color: #e2e8f0;
+    }
+
+    .player-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #10141f;
+      border-top: 1px solid var(--accent);
+      padding: 0.8rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      z-index: 100;
+    }
+
+    @media (max-width: 720px) {
+      .player-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+
+    .now-playing strong {
+      display: block;
+      color: var(--accent-light);
+      font-size: 0.95rem;
+    }
+
+    .now-playing span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .preview-note {
+      font-size: 0.75rem;
+      color: var(--accent);
+    }
+
+    audio {
+      flex: 1;
+      max-width: 540px;
+      height: 36px;
+      width: 100%;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      z-index: 200;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      border-radius: 14px;
+      max-width: 600px;
+      width: 100%;
+      max-height: 80vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-head {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-body {
+      padding: 1.25rem;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      color: #e2e8f0;
+    }
+
+    .notice {
+      background: rgba(224, 159, 62, 0.12);
+      border: 1px solid rgba(224, 159, 62, 0.4);
+      color: #fde68a;
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      margin-bottom: 1.25rem;
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand" onclick="showCatalogue()">
+      <div class="brand-icon">PL</div>
+      <div>
+        <span class="brand-title" data-i18n="brand">Production Pierre Ladouceur</span>
+        <span class="brand-sub" data-i18n="brandSub">Studio • Créations Originales • Boutique PayPal</span>
+      </div>
+    </div>
+    <div class="controls">
+      <button id="backBtn" style="display:none;" onclick="showCatalogue()">← <span data-i18n="back">Tous les albums</span></button>
+      <button onclick="toggleLang()" id="langBtn">EN</button>
+    </div>
+  </header>
+
+  <main id="app"></main>
+
+  <div class="player-bar">
+    <div class="now-playing">
+      <strong id="npTitle" data-i18n="ready">Sélectionnez un extrait à écouter</strong>
+      <span id="npAlbum">—</span>
+      <div class="preview-note" data-i18n="previewLimit">Extrait limité à 30 secondes</div>
+    </div>
+    <audio id="audioPlayer" controls preload="none"></audio>
+  </div>
+
+  <div class="modal-backdrop" id="lyricsModal" onclick="closeModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-head">
+        <strong id="modalTitle">Paroles</strong>
+        <button onclick="closeModal()">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const PAYPAL_CONFIG = {
+      businessEmail: "votre-courriel-paypal@exemple.com",
+      currency: "CAD",
+      defaultTrackPrice: "1.29",
+      defaultAlbumPrice: "9.99"
+    };
+
+    window.ALBUMS_DATA = [];
+    window.ALBUMS_LOAD_ERRORS = [];
+    function onAlbumScriptError(src) {
+      window.ALBUMS_LOAD_ERRORS.push(src);
+    }
+  </script>
+
+  <!-- Chargement depuis ALBUMS_DATA/ -->
+  <script src="./ALBUMS_DATA/the-next-chapter.js" onerror="onAlbumScriptError(this.src)"></script>
+  <script src="./ALBUMS_DATA/fire-and-snow.js" onerror="onAlbumScriptError(this.src)"></script>
+<script src="./ALBUMS_DATA/asphalt-and-thunder.js" onerror="onAlbumScriptError(this.src)"></script>
+
+  <script>
+    const PREVIEW_MAX_SECONDS = 30;
+    let currentLang = "fr";
+    let currentAlbumId = null;
+    let searchQuery = "";
+
+    const I18N = {
+      fr: {
+        brand: "Production Pierre Ladouceur",
+        brandSub: "Studio • Créations Originales • Boutique PayPal",
+        back: "Tous les albums",
+        heroTitle: "Production Pierre Ladouceur",
+        heroSub: "Écoutez des extraits de 30 secondes, consultez les paroles et achetez vos titres ou albums via PayPal.",
+        searchPlaceholder: "Rechercher un album ou une chanson...",
+        explore: "Écouter & Découvrir",
+        tracksLabel: "pistes",
+        play: "Écouter",
+        buyTrack: "Acheter",
+        lyrics: "Paroles",
+        buyAlbum: "Acheter l'album complet",
+        ready: "Sélectionnez un extrait à écouter",
+        previewLimit: "Extrait limité à 30 secondes"
+      },
+      en: {
+        brand: "Production Pierre Ladouceur",
+        brandSub: "Studio • Original Releases • PayPal Store",
+        back: "All Albums",
+        heroTitle: "Production Pierre Ladouceur",
+        heroSub: "Listen to 30-second previews, read lyrics, and buy tracks or full albums via PayPal.",
+        searchPlaceholder: "Search an album or track...",
+        explore: "Listen & Explore",
+        tracksLabel: "tracks",
+        play: "Preview",
+        buyTrack: "Buy",
+        lyrics: "Lyrics",
+        buyAlbum: "Buy Full Album",
+        ready: "Select a 30-second track preview",
+        previewLimit: "30-second preview limit"
+      }
+    };
+
+    function t(key) {
+      return (I18N[currentLang] && I18N[currentLang][key]) || key;
+    }
+
+    function pickText(field, fallback = "") {
+      if (!field) return fallback;
+      if (typeof field === "string") return field;
+      return field[currentLang] || field.fr || field.en || fallback;
+    }
+
+    function parsePriceAmount(rawPrice, fallbackAmount) {
+      if (!rawPrice) return fallbackAmount;
+      const cleaned = String(rawPrice).replace(",", ".").replace(/[^0-9.]/g, "");
+      const num = parseFloat(cleaned);
+      return Number.isFinite(num) && num > 0 ? num.toFixed(2) : fallbackAmount;
+    }
+
+    function buyWithPayPal({ itemName, amount, customCode = "" }) {
+      if (!PAYPAL_CONFIG.businessEmail || PAYPAL_CONFIG.businessEmail.includes("exemple.com")) {
+        alert(
+          currentLang === "fr"
+            ? "Ajoutez votre vraie adresse courriel PayPal dans PAYPAL_CONFIG.businessEmail."
+            : "Please enter your real PayPal email address in PAYPAL_CONFIG.businessEmail."
+        );
+        return;
+      }
+
+      const form = document.createElement("form");
+      form.method = "POST";
+      form.action = "https://www.paypal.com/cgi-bin/webscr";
+      form.target = "_blank";
+
+      const fields = {
+        cmd: "_xclick",
+        business: PAYPAL_CONFIG.businessEmail,
+        item_name: itemName,
+        amount: amount,
+        currency_code: PAYPAL_CONFIG.currency,
+        no_shipping: "1",
+        no_note: "1",
+        custom: customCode
+      };
+
+      Object.entries(fields).forEach(([key, value]) => {
+        const input = document.createElement("input");
+        input.type = "hidden";
+        input.name = key;
+        input.value = value;
+        form.appendChild(input);
+      });
+
+      document.body.appendChild(form);
+      form.submit();
+      document.body.removeChild(form);
+    }
+
+    function buyTrack(albumId, trackIndex) {
+      const album = window.ALBUMS_DATA.find(a => a.id === albumId);
+      if (!album || !album.tracks[trackIndex]) return;
+      const track = album.tracks[trackIndex];
+      const num = String(track.number || trackIndex + 1).padStart(2, "0");
+      buyWithPayPal({
+        itemName: `${pickText(album.title)} — ${num}. ${track.title}`,
+        amount: parsePriceAmount(track.price, PAYPAL_CONFIG.defaultTrackPrice),
+        customCode: `${album.id}|track-${num}`
+      });
+    }
+
+    function buyAlbum(albumId) {
+      const album = window.ALBUMS_DATA.find(a => a.id === albumId);
+      if (!album) return;
+      buyWithPayPal({
+        itemName: `${pickText(album.title)} (${currentLang === "fr" ? "Album complet" : "Full Album"})`,
+        amount: parsePriceAmount(album.price, PAYPAL_CONFIG.defaultAlbumPrice),
+        customCode: `${album.id}|full-album`
+      });
+    }
+
+    function toggleLang() {
+      currentLang = currentLang === "fr" ? "en" : "fr";
+      document.getElementById("langBtn").textContent = currentLang === "fr" ? "EN" : "FR";
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        el.textContent = t(el.getAttribute("data-i18n"));
+      });
+      if (currentAlbumId) renderAlbum(currentAlbumId);
+      else showCatalogue();
+    }
+
+    function coverHtml(album, clickable = false) {
+      const title = pickText(album.title, "Album");
+      const clickAttr = clickable ? `onclick="renderAlbum('${album.id}')"` : "";
+      return `
+        <div class="cover-wrap" ${clickAttr}>
+          <img src="${album.cover || ""}" alt="${title}"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="cover-fallback" style="display:none;">${title}</div>
+        </div>
+      `;
+    }
+
+    function setSearch(val) {
+      searchQuery = val.trim().toLowerCase();
+      renderCatalogueGrid();
+    }
+
+    function renderCatalogueGrid() {
+      const container = document.getElementById("catalogueGridContainer");
+      if (!container) return;
+
+      const filtered = window.ALBUMS_DATA.filter(album => {
+        if (!searchQuery) return true;
+        const title = pickText(album.title, "").toLowerCase();
+        const desc = pickText(album.description, "").toLowerCase();
+        const tracksMatch = (album.tracks || []).some(tr => (tr.title || "").toLowerCase().includes(searchQuery));
+        return title.includes(searchQuery) || desc.includes(searchQuery) || tracksMatch;
+      });
+
+      const cards = filtered.map(album => `
+        <article class="album-card">
+          ${coverHtml(album, true)}
+          <div class="card-body">
+            <div class="card-meta">${album.year} • ${pickText(album.genreLabel)}</div>
+            <h2 class="card-title">${pickText(album.title)}</h2>
+            <div class="card-artists">${album.artists}</div>
+            <p class="card-desc">${pickText(album.description)}</p>
+            <div class="card-footer">
+              <button class="btn-primary" style="flex:1;" onclick="renderAlbum('${album.id}')">${t("explore")} →</button>
+              <button class="btn btn-buy" onclick="buyAlbum('${album.id}')">💳 PayPal</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      container.innerHTML = `<section class="album-grid">${cards}</section>`;
+    }
+
+    function showCatalogue() {
+      currentAlbumId = null;
+      document.getElementById("backBtn").style.display = "none";
+
+      const errorBanner = window.ALBUMS_LOAD_ERRORS.length > 0
+        ? `<div class="notice">Impossible de charger : ${window.ALBUMS_LOAD_ERRORS.join(", ")}. Vérifiez que le dossier <strong>ALBUMS_DATA/</strong> existe bien au même niveau que <strong>index.html</strong> et que vous utilisez un serveur local (ou GitHub Pages).</div>`
+        : "";
+
+      document.getElementById("app").innerHTML = `
+        ${errorBanner}
+        <section class="hero">
+          <h1>${t("heroTitle")}</h1>
+          <p>${t("heroSub")}</p>
+        </section>
+        <section class="toolbar">
+          <input type="text" value="${searchQuery}" placeholder="${t("searchPlaceholder")}" oninput="setSearch(this.value)" />
+        </section>
+        <div id="catalogueGridContainer"></div>
+      `;
+      renderCatalogueGrid();
+      window.scrollTo(0, 0);
+    }
+
+    function renderAlbum(albumId) {
+      const album = window.ALBUMS_DATA.find(a => a.id === albumId);
+      if (!album) return showCatalogue();
+
+      currentAlbumId = albumId;
+      document.getElementById("backBtn").style.display = "inline-flex";
+
+      const tracksHtml = (album.tracks || []).map((tr, idx) => {
+        const num = String(tr.number || idx + 1).padStart(2, "0");
+        const safeLyrics = encodeURIComponent(tr.lyrics || "Paroles à venir...");
+        const priceLabel = tr.price ? ` (${tr.price})` : ` (${PAYPAL_CONFIG.defaultTrackPrice} ${PAYPAL_CONFIG.currency})`;
+
+        return `
+          <div class="track-row" id="row-${album.id}-${idx}">
+            <div class="track-num">${num}</div>
+            <div>
+              <div class="track-title">${tr.title}</div>
+              <div class="track-sub">${tr.vocals} • ${pickText(tr.style)}</div>
+            </div>
+            <span class="badge">${tr.lang}</span>
+            <div class="track-actions">
+              <button class="btn-primary" onclick="playTrack('${album.id}', ${idx})">▶ ${t("play")}</button>
+              <button class="btn btn-buy" onclick="buyTrack('${album.id}', ${idx})">💳 ${t("buyTrack")}${priceLabel}</button>
+              <button onclick="openLyrics('${String(tr.title).replace(/'/g, "\\'")}', '${safeLyrics}')">${t("lyrics")}</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("app").innerHTML = `
+        <section class="album-header">
+          ${coverHtml(album, false)}
+          <div>
+            <div class="card-meta">${album.year} • ${pickText(album.genreLabel)} • ${album.tracks.length} ${t("tracksLabel")}</div>
+            <h1 style="font-size:2rem; margin:0.3rem 0;">${pickText(album.title)}</h1>
+            <div class="card-artists">${album.artists}</div>
+            <p style="margin-top:0.75rem; color:#cbd5e1;">${pickText(album.description)}</p>
+            <div style="margin-top:1.25rem;">
+              <button class="btn btn-primary" onclick="buyAlbum('${album.id}')">💳 ${t("buyAlbum")} (${album.price})</button>
+            </div>
+          </div>
+        </section>
+        <section class="tracklist">${tracksHtml}</section>
+      `;
+      window.scrollTo(0, 0);
+    }
+
+    function playTrack(albumId, trackIndex) {
+      const album = window.ALBUMS_DATA.find(a => a.id === albumId);
+      if (!album || !album.tracks[trackIndex]) return;
+      const track = album.tracks[trackIndex];
+      const player = document.getElementById("audioPlayer");
+
+      document.querySelectorAll(".track-row").forEach(r => r.classList.remove("active"));
+      const row = document.getElementById(`row-${albumId}-${trackIndex}`);
+      if (row) row.classList.add("active");
+
+      document.getElementById("npTitle").textContent = `${String(track.number || trackIndex + 1).padStart(2, "0")}. ${track.title}`;
+      document.getElementById("npAlbum").textContent = `${pickText(album.title)} — ${album.artists}`;
+
+      player.currentTime = 0;
+      player.src = `${album.audioFolder}/${track.audioFile}`;
+      player.play().catch(() => {
+        alert(currentLang === "fr"
+          ? `Fichier audio introuvable : ${album.audioFolder}/${track.audioFile}`
+          : `Audio file not found: ${album.audioFolder}/${track.audioFile}`);
+      });
+    }
+
+    const audioEl = document.getElementById("audioPlayer");
+    audioEl.addEventListener("timeupdate", () => {
+      if (audioEl.currentTime >= PREVIEW_MAX_SECONDS) {
+        audioEl.pause();
+        audioEl.currentTime = 0;
+      }
+    });
+
+    audioEl.addEventListener("seeking", () => {
+      if (audioEl.currentTime > PREVIEW_MAX_SECONDS) {
+        audioEl.currentTime = PREVIEW_MAX_SECONDS;
+      }
+    });
+
+    function openLyrics(title, encodedLyrics) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalBody").textContent = decodeURIComponent(encodedLyrics);
+      document.getElementById("lyricsModal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("lyricsModal").classList.remove("open");
+    }
+
+    showCatalogue();
+  </script>
+</body>
+</html>
